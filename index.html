@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tower Balance Game</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- AUDIO ELEMENTS -->
+<audio id="brickSound">
+    <source src="https://assets.mixkit.co/active_storage/sfx/2627/2627-preview.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HOME PAGE -->
+<div class="home-page" id="homePage">
+    <div class="floating-blocks"></div>
+    
+    <div class="side-decoration side-left">
+        <div class="block-stack">
+            <div class="deco-block" style="--delay: 0s;"></div>
+            <div class="deco-block" style="--delay: 0.2s;"></div>
+            <div class="deco-block" style="--delay: 0.4s;"></div>
+        </div>
+        <div class="side-info left-info">
+            <div class="info-item">🎯 Focus</div>
+            <div class="info-item">⚡ React</div>
+            <div class="info-item">🏆 Win</div>
+        </div>
+    </div>
+    
+    <div class="home-container">
+        <div class="home-header">
+            <h1>Tower Balance</h1>
+            <p class="tagline">Stack. Balance. Conquer.</p>
+        </div>
+        
+        <div class="home-card">
+            <div class="card-content">
+                <p class="game-description">Build the tallest tower by dropping blocks at the perfect moment. The higher you stack, the harder it gets!</p>
+                
+                <button id="playBtn" class="play-button">
+                    Play Game
+                </button>
+
+                <div class="button-group">
+                    <button id="howPlayBtn" class="secondary-button">
+                        How to Play
+                    </button>
+                </div>
+                
+                <div class="home-features">
+                    <div class="feature-item">
+                        <div class="feature-text">
+                            <strong>Easy Controls</strong>
+                            <p>Click, tap, or press Space to drop blocks</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-text">
+                            <strong>Increasing Difficulty</strong>
+                            <p>Blocks move faster as you stack higher</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-text">
+                            <strong>High Score Tracking</strong>
+                            <p>Your best score is saved automatically</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-stats-preview">
+            <div class="stat-preview">
+                <div class="stat-info">
+                    <div class="stat-number">Addictive</div>
+                    <p>Fast-paced gameplay</p>
+                </div>
+            </div>
+            <div class="stat-preview">
+                <div class="stat-info">
+                    <div class="stat-number">Responsive</div>
+                    <p>Works on all devices</p>
+                </div>
+            </div>
+            <div class="stat-preview">
+                <div class="stat-info">
+                    <div class="stat-number">No Ads</div>
+                    <p>Pure game experience</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-footer">
+            <p class="footer-text">How high can you build?</p>
+            <p class="credit-text">Made by all</p>
+        </div>
+    </div>
+
+    <div class="side-decoration side-right">
+        <div class="side-info right-info">
+            <div class="info-item">💪 Build</div>
+            <div class="info-item">🎮 Play</div>
+            <div class="info-item">🌟 Excel</div>
+        </div>
+        <div class="block-stack">
+            <div class="deco-block" style="--delay: 0.3s;"></div>
+            <div class="deco-block" style="--delay: 0.5s;"></div>
+            <div class="deco-block" style="--delay: 0.7s;"></div>
+            <div class="deco-block" style="--delay: 0.9s;"></div>
+        </div>
+    </div>
+</div> 
+
+<!-- GAME PAGE -->
+<div class="game-page hidden" id="gamePage">
+    <div class="game-header">
+        <div class="game-title-section">
+            <h1>Tower Balance</h1>
+        </div>
+        
+        <div class="game-stats">
+            <div class="stat-box score-box">
+                <div class="stat-label">Current Score</div>
+                <div class="stat-value" id="score">0</div>
+            </div>
+            <div class="stat-box best-box">
+                <div class="stat-label">Best Score</div>
+                <div class="stat-value" id="bestScore">0</div>
+                <div class="stat-date" id="bestScoreDate">Never</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-info-bar">
+        <p id="statusText" class="status-message">Click or press Space to drop the block.</p>
+    </div>
+
+    <div class="canvas-wrapper">
+        <canvas id="gameCanvas" width="400" height="600"></canvas>
+    </div>
+
+    <div class="game-controls">
+        <div class="controls-group">
+            <button id="restartBtn" class="btn btn-restart">
+                Restart
+            </button>
+            <button id="homeBtn" class="btn btn-home">
+                Home
+            </button>
+        </div>
+    </div>
+
+    <div class="keyboard-hints">
+        <div class="hints-content">
+            <span class="hint-item"><strong>Click</strong> to drop blocks</span>
+            <span class="hint-divider">•</span>
+            <span class="hint-item"><strong>Space</strong> to drop or restart</span>
+        </div>
+    </div>
+</div>
+
+<!-- HOW TO PLAY PAGE -->
+<div class="how-to-play-page hidden" id="howToPlayPage">
+    <div class="how-to-play-container">
+        <div class="how-to-play-header">
+            <h1>How to Play</h1>
+            <p class="how-to-play-subtitle">Master the art of stacking</p>
+        </div>
+
+        <div class="how-to-play-content">
+            <div class="howtoplay-section">
+                <h2>The Objective</h2>
+                <p>Build the tallest tower possible by stacking blocks on top of each other. Each time you successfully drop a block, your score increases by 1.</p>
+            </div>
+
+            <div class="howtoplay-section">
+                <h2>Controls</h2>
+                <p style="color: #d0d0e0; font-size: 0.85rem; margin: 0 0 10px 0; line-height: 1.4;">Choose any control method that works best for you - mouse, keyboard, or touch. All methods work seamlessly during gameplay.</p>
+                <div class="controls-list">
+                    <div class="control-item">
+                        <span class="control-key">🖱️ Click</span>
+                        <span class="control-desc">Click on the game board to drop blocks (mouse)</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="control-key">👆 Tap</span>
+                        <span class="control-desc">Tap the game board to drop blocks (touch/mobile)</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="control-key">⌨️ Space</span>
+                        <span class="control-desc">Press to drop blocks or restart when game is over (keyboard)</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="control-key">🔘 Button</span>
+                        <span class="control-desc">Click Restart button to restart the game</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="howtoplay-section">
+                <div class="section-icon"><img src="../svg/block-icon.svg" alt="Mechanics" style="width: 40px; height: 40px;" /></div>
+                <h2>Gameplay Mechanics</h2>
+                <div class="mechanics-list">
+                    <div class="mechanic-item">
+                        <strong>Moving Block</strong>
+                        <p>A colored block moves horizontally across the top. Watch its position carefully.</p>
+                    </div>
+                    <div class="mechanic-item">
+                        <strong>Alignment</strong>
+                        <p>The new block must overlap with the tower below. The better the overlap, the more stable it is.</p>
+                    </div>
+                    <div class="mechanic-item">
+                        <strong>Acceleration</strong>
+                        <p>As you stack higher, blocks move faster. This increases the difficulty with each level.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="howtoplay-section">
+                <div class="section-icon"><img src="../svg/health-icon.svg" alt="Game Over" style="width: 40px; height: 40px;" /></div>
+                <h2>Game Over</h2>
+                <p>Your tower crumbles if:</p>
+                <ul class="game-over-list">
+                    <li>The block doesn't overlap with the tower</li>
+                    <li>You reach the top of the screen</li>
+                    <li>The tower becomes too unstable</li>
+                </ul>
+            </div>
+
+            <div class="howtoplay-section">
+                <div class="section-icon"><img src="../svg/score-icon.svg" alt="Tips" style="width: 40px; height: 40px;" /></div>
+                <h2>Tips & Tricks</h2>
+                <ul class="tips-list">
+                    <li>Time your drops carefully - precision is key!</li>
+                    <li>Watch the block's movement pattern</li>
+                    <li>Try to align blocks perfectly for better stability</li>
+                    <li>Your best score is saved automatically</li>
+                    <li>Practice makes perfect - challenge yourself!</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="howtoplay-buttons">
+            <button id="closeHowPlayBtn" class="btn-back">
+                <img src="../svg/back-button.svg" alt="Back" style="width: 24px; height: 24px; margin-right: 6px;" />
+                Back to Home
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/storage.js"></script>
+<script src="../js/game.js"></script>
+<script src="../js/ui.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>
+</body>
+</html>
